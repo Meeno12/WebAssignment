@@ -35,10 +35,10 @@ if (!isset($_SESSION['username'])) {
                 <?php
                 if ($row["gambar"] != '') {
                   if (filter_var($row["gambar"], FILTER_VALIDATE_URL) !== false) {
-                    echo '<img src="' . $row["gambar"] . '" class="img-fluid object-fit-cover" alt="Gambar Artikel" style="aspect-ratio: 3/2"">';
+                    echo '<img src="' . htmlspecialchars($row["gambar"]) . '" class="img-fluid object-fit-cover" alt="Gambar Artikel" style="aspect-ratio: 3/2">';
                   } else {
                     if (file_exists('img/' . $row["gambar"] . '')) {
-                      echo '<img src="img/' . $row["gambar"] . '" class="img-fluid object-fit-cover" alt="Gambar Artikel" style="aspect-ratio: 3/2"">';
+                      echo '<img src="img/' . htmlspecialchars($row["gambar"]) . '" class="img-fluid object-fit-cover" alt="Gambar Artikel" style="aspect-ratio: 3/2">';
                     }
                   }
                 }
@@ -81,15 +81,15 @@ if (!isset($_SESSION['username'])) {
                             <?php
                             if ($row["gambar"] != '') {
                               if (filter_var($row["gambar"], FILTER_VALIDATE_URL) !== false) {
-                                echo '<img src="' . $row["gambar"] . '" class="img-fluid object-fit-cover" alt="Gambar Artikel" style="aspect-ratio: 3/2"">';
+                                echo '<img src="' . htmlspecialchars($row["gambar"]) . '" class="img-fluid object-fit-cover" alt="Gambar Artikel" style="aspect-ratio: 3/2">';
                               } else {
                                 if (file_exists('img/' . $row["gambar"] . '')) {
-                                  echo '<img src="img/' . $row["gambar"] . '" class="img-fluid object-fit-cover" alt="Gambar Artikel" style="aspect-ratio: 3/2"">';
+                                  echo '<img src="img/' . htmlspecialchars($row["gambar"]) . '" class="img-fluid object-fit-cover" alt="Gambar Artikel" style="aspect-ratio: 3/2">';
                                 }
                               }
                             }
                             ?>
-                            <input type="hidden" name="gambar_lama" value="<?= $row["gambar"] ?>">
+                            <input type="hidden" name="gambar_lama" value="<?= htmlspecialchars($row["gambar"]) ?>">
                           </div>
                         </div>
                         <div class="modal-footer">
@@ -116,7 +116,7 @@ if (!isset($_SESSION['username'])) {
                             <label class="form-label">Yakin akan menghapus artikel
                               "<strong><?= htmlspecialchars($row["judul"]) ?></strong>"?</label>
                             <input type="hidden" name="id" value="<?= $row["id"] ?>">
-                            <input type="hidden" name="gambar" value="<?= $row["gambar"] ?>">
+                            <input type="hidden" name="gambar" value="<?= htmlspecialchars($row["gambar"]) ?>">
                           </div>
                         </div>
                         <div class="modal-footer">

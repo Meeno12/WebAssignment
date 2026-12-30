@@ -155,8 +155,12 @@ include "koneksi.php";
         ?>
         <div class="col">
           <div class="card h-100 secondary-bg text-theme">
-            <img src="img/<?= $row['gambar'] ?>" class="card-img-top object-fit-cover" style="aspect-ratio: 3/2"
+            <?php if ($row['gambar'] != '') {
+              $src = filter_var($row['gambar'], FILTER_VALIDATE_URL) !== false ? $row['gambar'] : 'img/' . $row['gambar'];
+            ?>
+            <img src="<?= htmlspecialchars($src) ?>" class="card-img-top object-fit-cover" style="aspect-ratio: 3/2"
               alt="<?= htmlspecialchars($row['judul']) ?>" />
+            <?php } ?>
             <div class="card-body">
               <h5 class="card-title"><?= htmlspecialchars($row['judul']) ?></h5>
               <p class="card-text">
