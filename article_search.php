@@ -26,11 +26,11 @@ if (!isset($_SESSION['username'])) {
             <tr>
               <td><?= $no++ ?></td>
               <td>
-                <strong><?= $row["judul"] ?></strong>
+                <strong><?= htmlspecialchars($row["judul"]) ?></strong>
                 <br>pada : <?= $row["tanggal"] ?>
                 <br>oleh : <?= $row["username"] ?>
               </td>
-              <td><?= $row["isi"] ?></td>
+              <td><?= htmlspecialchars($row["isi"]) ?></td>
               <td>
                 <?php
                 if ($row["gambar"] != '') {
@@ -65,12 +65,12 @@ if (!isset($_SESSION['username'])) {
                             <label class="form-label">Judul</label>
                             <input type="hidden" name="id" value="<?= $row["id"] ?>">
                             <input type="text" class="form-control" name="judul" placeholder="Tuliskan Judul Artikel"
-                              value="<?= $row["judul"] ?>" required>
+                              value="<?= htmlspecialchars($row["judul"]) ?>" required>
                           </div>
                           <div class="mb-3">
                             <label>Isi</label>
                             <textarea class="form-control" placeholder="Tuliskan Isi Artikel" name="isi"
-                              required><?= $row["isi"] ?></textarea>
+                              required><?= htmlspecialchars($row["isi"]) ?></textarea>
                           </div>
                           <div class="mb-3">
                             <label class="form-label">Ganti Gambar</label>
@@ -114,7 +114,7 @@ if (!isset($_SESSION['username'])) {
                         <div class="modal-body">
                           <div class="mb-3">
                             <label class="form-label">Yakin akan menghapus artikel
-                              "<strong><?= $row["judul"] ?></strong>"?</label>
+                              "<strong><?= htmlspecialchars($row["judul"]) ?></strong>"?</label>
                             <input type="hidden" name="id" value="<?= $row["id"] ?>">
                             <input type="hidden" name="gambar" value="<?= $row["gambar"] ?>">
                           </div>

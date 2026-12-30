@@ -156,11 +156,11 @@ include "koneksi.php";
         <div class="col">
           <div class="card h-100 secondary-bg text-theme">
             <img src="img/<?= $row['gambar'] ?>" class="card-img-top object-fit-cover" style="aspect-ratio: 3/2"
-              alt="<?= $row['judul'] ?>" />
+              alt="<?= htmlspecialchars($row['judul']) ?>" />
             <div class="card-body">
-              <h5 class="card-title"><?= $row['judul'] ?></h5>
+              <h5 class="card-title"><?= htmlspecialchars($row['judul']) ?></h5>
               <p class="card-text">
-                <?= $row['isi'] ?>
+                <?= htmlspecialchars($row['isi']) ?>
               </p>
             </div>
             <div class="card-footer">
