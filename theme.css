@@ -1,0 +1,51 @@
+/* Warna mengikuti index.php */
+:root {
+  --text-theme: black;
+  --bg-theme: #dbf9ff;
+  --secondary-bg: white;
+}
+
+:root[data-bs-theme="dark"] {
+  --text-theme: white;
+  --bg-theme: #3e3e41;
+  --secondary-bg: #656565;
+}
+
+body { color: var(--text-theme); background-color: var(--secondary-bg); }
+.text-theme { color: var(--text-theme) !important; }
+.bg-theme { background-color: var(--bg-theme) !important; }
+.secondary-bg { background-color: var(--secondary-bg) !important; }
+
+/* komponen Bootstrap */
+.navbar {
+  --bs-navbar-color: var(--text-theme);
+  --bs-navbar-hover-color: var(--text-theme);
+  --bs-navbar-active-color: var(--text-theme);
+  --bs-navbar-brand-color: var(--text-theme);
+  --bs-navbar-brand-hover-color: var(--text-theme);
+}
+.card { --bs-card-bg: var(--secondary-bg); --bs-card-color: var(--text-theme); }
+.modal { --bs-modal-bg: var(--secondary-bg); --bs-modal-color: var(--text-theme); }
+.dropdown-menu {
+  --bs-dropdown-bg: var(--secondary-bg);
+  --bs-dropdown-link-color: var(--text-theme);
+  --bs-dropdown-link-hover-color: var(--text-theme);
+  --bs-dropdown-link-hover-bg: var(--bg-theme);
+}
+.table {
+  --bs-table-bg: var(--secondary-bg);
+  --bs-table-color: var(--text-theme);
+  --bs-table-hover-color: var(--text-theme);
+}
+.table > thead { --bs-table-bg: var(--bg-theme); }
+.btn-theme {
+  --bs-btn-color: var(--text-theme);
+  --bs-btn-bg: var(--bg-theme);
+  --bs-btn-border-color: var(--text-theme);
+  --bs-btn-hover-color: var(--secondary-bg);
+  --bs-btn-hover-bg: var(--text-theme);
+  --bs-btn-hover-border-color: var(--text-theme);
+  --bs-btn-active-color: var(--secondary-bg);
+  --bs-btn-active-bg: var(--text-theme);
+}
+.badge-theme { color: var(--text-theme); background-color: var(--bg-theme); }
